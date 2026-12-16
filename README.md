@@ -41,6 +41,7 @@ It's a hobby project. If you like it:
 
 - BTC `bc1qct3crws32kwc270far8m94q480zfye0sc7u55n`
 - SOL `BPs59kZaEEVzEKwhz49E9i7LpLmL5fEJhCM6u2Y2pUaf`
+- Token: [BLOCKFLY on Etchy](https://etchy.fun/rune/5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH), `5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH`. About 1% of every trade goes to the BTC address.
 
 ## License
 
