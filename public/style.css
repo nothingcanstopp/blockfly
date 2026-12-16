@@ -36,14 +36,19 @@ h1 { font-size: clamp(38px, 5vw, 82px); max-width: 15em }
 dl { margin-top: 76px }
 dl div { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 24px; padding: 24px 0 28px; border-top: 1px solid #1d2024 }
 dt { font-size: 20px; font-weight: 500 } dd { font-size: 19px; max-width: 36em; color: #c3c6ca; text-wrap: pretty }
-.credit { margin-top: 24px; font-size: 15px; max-width: 54em; color: #868b92 } dl + .credit { margin-top: 56px }
+#donate { margin-top: 110px; scroll-margin-top: 60px } #donate > p { margin-top: 18px; font-size: 19px; color: #c3c6ca } #donate dl { margin-top: 40px }
+#donate dd { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: none }
+code { font: inherit; font-size: 18px; overflow-wrap: anywhere; user-select: all }
+#donate small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: #8d9197 }
+#donate button { flex: none; min-width: 92px; padding: 9px 18px 10px; border-radius: 99px; font-size: 15px; font-weight: 600; background: #1b1e22; transition: background .15s } #donate button:hover { background: #2a2e34 }
+.credit { margin-top: 24px; font-size: 15px; max-width: 54em; color: #868b92 } #donate + .credit { margin-top: 64px }
 
 footer { margin-top: 90px; padding-top: 28px; border-top: 1px solid #1d2024; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; font-size: 16px; color: var(--soft) }
 footer p a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: #555b63 } footer p a:hover { text-decoration-color: currentColor }
 footer .brand { color: var(--ink) } footer .links { display: flex; gap: 22px; margin-left: auto }
 
 @media (max-width: 860px) {
-  header { padding: 14px 20px; font-size: 14px } nav { gap: 16px } #since { display: none } .brand { font-size: 17px } .brand img { width: 40px; height: 24px }
+  header { padding: 14px 20px; font-size: 14px } nav { gap: 16px } #since, nav .wide { display: none } #donate { margin-top: 80px } #donate dd { align-items: flex-start } code { font-size: 16px } .brand { font-size: 17px } .brand img { width: 40px; height: 24px }
   #story { font-size: 17px; margin: 14px 0 20px }
   .step { min-height: 120svh; align-items: flex-end; padding-bottom: 14svh } .step.right { justify-content: flex-start } .step p { font-size: 17px }
   #how { padding-top: 90px } dl { margin-top: 48px } dl div { grid-template-columns: 1fr; gap: 6px } dd { font-size: 17px } footer { margin-top: 56px } footer .links { margin-left: 0; width: 100% }

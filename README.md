@@ -35,6 +35,14 @@ Mostly the empty ones. They are too small to see coming. How size and speed foll
 
 Which neurons are connected comes from the data. The path a fiber takes on screen does not, we draw it. The model leaves out connections weaker than five synapses, and everything about a real fly that isn't wiring. The brain is not stored on Bitcoin.
 
+## Support
+
+It's a hobby project. If you like it:
+
+- BTC `bc1qct3crws32kwc270far8m94q480zfye0sc7u55n`
+- SOL `BPs59kZaEEVzEKwhz49E9i7LpLmL5fEJhCM6u2Y2pUaf`
+- Token: [BLOCKFLY on Etchy](https://etchy.fun/rune/5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH), `5daYhGE25BxjSxWqHhvhUWDLKKEzLJbWht8mxndETCH`. About 1% of every trade goes to the BTC address.
+
 ## License
 
 Code is MIT. The brain data (`public/fly.bin.gz`, `public/strands.bin.gz`) is adapted from the [Male CNS Connectome v1.0](https://male-cns.janelia.org/) by FlyEM at Janelia, the University of Cambridge, the MRC Laboratory of Molecular Biology and Google Research, and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neuron model after Shiu et al., Nature 2024. three.js is MIT.

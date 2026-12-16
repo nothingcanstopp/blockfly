@@ -289,6 +289,12 @@ function crackle(n) {
   }
 }
 
+$('donate').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied' } catch { getSelection().selectAllChildren(b.parentNode.querySelector('code')); b.textContent = 'Selected' }
+  setTimeout(() => { b.textContent = 'Copy' }, 1800)
+}
+
 // ---------------------------------------------------------------- frame
 const shot = { p: [0, 0, 1], t: [0, 0, 0], s: [0, 0] }
 let before = performance.now(), place = 0, lx = 0, ly = 0
