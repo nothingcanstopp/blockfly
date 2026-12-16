@@ -1,4 +1,4 @@
-// Live block data from mempool.space. Websocket for the block being built, plain requests for the rest.
+// Live blocks and payments from mempool.space. Websocket for what is happening now, plain requests for the rest.
 const API = 'https://mempool.space/api/v1'
 const slim = b => ({ height: b.height, hash: b.id, time: b.timestamp * 1000, fees: b.extras.totalFees })
 
@@ -7,14 +7,28 @@ export async function recent() {
   if (!r.ok) throw new Error('mempool.space answered ' + r.status)
   return (await r.json()).map(slim)
 }
-export function live({ onBlock, onNext }) {
+
+// Money sent to the fly. Etchy pays out the token's trading fees from one address, anything else came from a person.
+const FLY = 'bc1qct3crws32kwc270far8m94q480zfye0sc7u55n', ETCHY = 'bc1pge0tgdp5c9wmjlq3ge694fne4jterr773u9amv0m4jum2cxa255s3r7k2j'
+function payment(tx) {
+  const from = tx.vin.map(v => v.prevout?.scriptpubkey_address), sats = tx.vout.reduce((a, o) => a + (o.scriptpubkey_address === FLY ? o.value : 0), 0)
+  if (!sats || from.includes(FLY)) return null
+  return { id: tx.txid, sats, fees: from.includes(ETCHY), time: (tx.status?.block_time || tx.firstSeen || Date.now() / 1000) * 1000 }
+}
+export async function payments() {
+  const from = host => fetch(`https://${host}/api/address/${FLY}/txs`, { signal: AbortSignal.timeout(8000) }).then(r => { if (!r.ok) throw new Error(`${host} answered ${r.status}`); return r.json() })
+  return (await from('mempool.space').catch(() => from('blockstream.info'))).map(payment).filter(Boolean)
+}
+export function live({ onBlock, onNext, onPay, onOpen }) {
   let wait = 1000
   const open = () => {
     const ws = new WebSocket('wss://mempool.space/api/v1/ws')
-    ws.onopen = () => { wait = 1000; ws.send('{"action":"want","data":["blocks"]}'); ws.send('{"track-mempool-block":0}') }
+    ws.onopen = () => { wait = 1000; ws.send('{"action":"want","data":["blocks"]}'); ws.send('{"track-mempool-block":0}'); ws.send(`{"track-address":"${FLY}"}`); onOpen() }
     ws.onmessage = e => {
       const m = JSON.parse(e.data)
       if (m.block) onBlock(slim(m.block))
+      const paid = [...m['address-transactions'] || [], ...m['block-transactions'] || []].map(payment).filter(Boolean)
+      if (paid.length) onPay(paid)
       const list = m['projected-block-transactions']?.blockTransactions
       if (list?.length) onNext(list.map(t => Array.isArray(t) ? [t[2], t[4] || t[1] / t[2]] : [t.vsize, t.rate]))
     }

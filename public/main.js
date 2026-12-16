@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { recent, live, treemap } from './blocks.js'
+import { recent, payments, live, treemap } from './blocks.js'
 import { Fly, fetchStrands } from './fly.js'
 import { Post } from './post.js'
 
@@ -71,13 +71,15 @@ const SHOTS = small ? [
   { p: [9.5, 1.5, 15], t: [3.2, .2, -.4], s: [0, .2] },
   { p: [-3.5, 2.2, 19], t: [0, .2, -1], s: [0, .2] },
   { p: [26, 5, 10], t: [0, -2, -5.6], s: [0, .2] },
-  { p: [0, 1.5, 43], t: [0, 0, -2], s: [0, .18] }
+  { p: [0, 1.5, 43], t: [0, 0, -2], s: [0, .18] },
+  { p: [-9, -6, 27], t: [0, -.9, -1.8], s: [0, .18] }
 ] : [
   { p: [-10.5, -4.4, 20.4], t: [0, .5, -2.2], s: [0, .12] },
   { p: [10.5, .8, 7.2], t: [3.4, .2, -.4], s: [.27, 0] },
   { p: [-2.4, 1.6, 9.6], t: [0, .3, -.8], s: [-.2, 0] },
   { p: [19, 3.6, 4], t: [0, -1.6, -5.4], s: [.235, 0] },
-  { p: [0, 1.2, 25], t: [0, -.2, -2], s: [-.22, 0] }
+  { p: [0, 1.2, 25], t: [0, -.2, -2], s: [-.22, 0] },
+  { p: [-6.6, -4.4, 15.4], t: [0, -.35, -1.8], s: [.2, 0] }
 ]
 const OPEN = { p: [4.6, .55, 4.1], t: [1.2, .35, -1.2], s: [0, .02] }
 const va = new THREE.Vector3(), vb = new THREE.Vector3(), eye = new THREE.Vector3(), aimAt = new THREE.Vector3()
@@ -106,7 +108,7 @@ const ask = job => new Promise(done => { const call = ++calls; waiting.set(call,
 worker.onmessage = ({ data }) => {
   if (data.kind === 'progress') $('drop').textContent = `Waking the brain, ${Math.round(data.p * 100)}%`
   else if (data.kind === 'failed') $('drop').textContent = 'The brain did not load'
-  else if (data.kind === 'ready') { info = data; $('drop').textContent = 'Drop the block'; $('drop').disabled = state.busy; judge() }
+  else if (data.kind === 'ready') { info = data; $('drop').textContent = 'Drop the block'; $('drop').disabled = state.busy; judge(); menu() }
   else { waiting.get(data.id)(data); waiting.delete(data.id) }
 }
 
@@ -211,6 +213,57 @@ async function poke(cell) {
   state.busy = false; state.quiet = clock
 }
 
+// ---------------------------------------------------------------- feeding: a payment tastes like sugar
+const meals = [], plate = []
+let stocked = false, noting
+const coins = m => (m.sats < 1e5 ? (m.sats / 1e8).toFixed(8).replace(/0+$/, '') : btc(m.sats)) + ' BTC'
+const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago` }
+const onStage = () => scrollY < stops.at(-1) + H * .6
+function menu() {
+  const m = meals[0]; if (!m) return
+  const last = `Last meal: ${coins(m)}${m.fees ? ' in trading fees' : ''}, ${ago(m.time)}.`
+  if (!noting) $('meal').textContent = last
+  $('fed').textContent = plate.length ? `${coins(plate[0])} just arrived. ` : last + ' '
+  $('watch').textContent = plate.length ? 'Watch the fly eat' : 'Watch it again'
+  $('again').disabled = !info || state.busy; $('watch').hidden = false
+}
+function note(text) { clearTimeout(noting); $('meal').textContent = text; noting = setTimeout(() => { noting = 0; menu() }, 12000) }
+function served(list) {
+  const fresh = list.filter(m => !meals.some(x => x.id === m.id))
+  meals.push(...fresh); meals.sort((a, b) => b.time - a.time)
+  // payments that were there before the visitor came are history, not dinner
+  if (stocked) { plate.push(...fresh.filter(m => Date.now() - m.time < 36e5)); if (plate.length) dinner() }
+  menu()
+}
+let eating = false
+async function dinner() {
+  if (eating) return
+  eating = true
+  while (plate.length) {
+    while (state.busy || state.mode === 'held' || !info || !fly || !onStage()) await pause(250)
+    await eat(plate.shift(), true)
+  }
+  eating = false
+}
+async function eat(m, now) {
+  hush(); state.busy = true; $('drop').disabled = true; menu()
+  const what = coins(m) + (m.fees ? ' in trading fees' : '')
+  if (now) { tell(`${what} just landed. The fly tastes sugar.`, 20000); note(`${what} just landed. The fly tastes sugar.`) }
+  const run = await ask({ job: 'taste', seed: m.id, sats: m.sats })
+  await play(run.frames); await pause(500)
+  const did = run.reach && run.gulp ? 'The neurons that stretch out its mouth and pump food in both fired.' : run.reach ? 'The neurons that stretch out its mouth fired.' : 'Its mouth stayed shut.'
+  const text = `${what} tasted like sugar. ${did} ${num(run.neurons)} neurons joined in.`
+  if (now) tell(text, 14000)
+  note(text); state.busy = false; state.quiet = clock; $('drop').disabled = false; menu()
+}
+$('again').onclick = () => { if (fly && info && !state.busy && meals.length) eat(meals[0]) }
+$('watch').onclick = () => {
+  $('feed').scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'center' })
+  if (!plate.length) setTimeout(() => $('again').click(), calm ? 0 : 1200)
+}
+const pantry = () => payments().then(list => { served(list); stocked = true }).catch(() => {})
+setInterval(menu, 20000); setInterval(pantry, 60000)   // in case the socket missed one
+
 // ---------------------------------------------------------------- guess against the fly
 const store = { get: () => { try { return JSON.parse(localStorage.fly) } catch { return null } }, set: v => { try { localStorage.fly = JSON.stringify(v) } catch {} } }
 const me = { right: 0, total: 0, bet: null, ...store.get() }, past = { right: 0, total: 0 }
@@ -262,7 +315,6 @@ async function landed(block) {
 }
 async function connect() {
   try { state.blocks = await recent(); bet(); judge() } catch { $('since').textContent = 'No block data, retrying'; return setTimeout(connect, 15000) }
-  live({ onBlock: landed, onNext: buildSlab })
 }
 setInterval(() => {
   const b = state.blocks[0]; if (!b) return
@@ -290,7 +342,7 @@ function crackle(n) {
 }
 
 $('donate').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return
+  const b = e.target.closest('button[data-copy]'); if (!b) return
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied' } catch { getSelection().selectAllChildren(b.parentNode.querySelector('code')); b.textContent = 'Selected' }
   setTimeout(() => { b.textContent = 'Copy' }, 1800)
 }
@@ -337,7 +389,8 @@ function tick(dt) {
   post.render(scene, camera)
 }
 buildSlab(Array.from({ length: 900 }, (_, i) => [140 + 90000 / (i + 1), 1 + i % 7]))
-resize(); addEventListener('resize', resize); connect()
+resize(); addEventListener('resize', resize); connect(); pantry()
+live({ onBlock: landed, onNext: buildSlab, onPay: served, onOpen: pantry })
 fetchStrands('strands.bin.gz').then(d => {
   fly = new Fly(d, { every: small ? 2 : 1, samples: small ? 16 : 22 }); scene.add(fly); resize(); born = clock; before = performance.now()
   state.y = 8.5; replay(); requestAnimationFrame(frame)

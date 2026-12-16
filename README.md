@@ -17,9 +17,9 @@ Then open http://localhost:5340. There is no build step.
 ## What's where
 
 - `public/brain.js` loads the brain and steps it
-- `public/worker.js` the experiments: a falling block, a smell, a poke
+- `public/worker.js` the experiments: a falling block, a smell, a poke, a payment that tastes like sugar
 - `public/fly.js`, `public/post.js` drawing
-- `public/blocks.js` live blocks from mempool.space
+- `public/blocks.js` live blocks and payments from mempool.space
 - `public/fly.bin.gz` the brain, 12 MB
 - `tools/` packing, drawing the fibers, the logo, and playing old blocks to the fly
 
@@ -45,4 +45,4 @@ It's a hobby project. If you like it:
 
 ## License
 
-Code is MIT. The brain data (`public/fly.bin.gz`, `public/strands.bin.gz`) is adapted from the [Male CNS Connectome v1.0](https://male-cns.janelia.org/) by FlyEM at Janelia, the University of Cambridge, the MRC Laboratory of Molecular Biology and Google Research, and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neuron model after Shiu et al., Nature 2024. three.js is MIT.
+Code is MIT. The brain data (`public/fly.bin.gz`, `public/strands.bin.gz`) is adapted from the [Male CNS Connectome v1.0](https://male-cns.janelia.org/) by FlyEM at Janelia, the University of Cambridge, the MRC Laboratory of Molecular Biology and Google Research, and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neuron model after Shiu et al., Nature 2024. Which cells taste sugar is from [Tastekin et al.](https://www.biorxiv.org/content/10.1101/2025.08.25.671814v2.full) three.js is MIT.
