@@ -39,7 +39,6 @@ dt { font-size: 20px; font-weight: 500 } dd { font-size: 19px; max-width: 36em; 
 #donate { margin-top: 110px; scroll-margin-top: 60px } #donate > p { margin-top: 18px; font-size: 19px; color: #c3c6ca } #donate dl { margin-top: 40px }
 #donate dd { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: none }
 code { font: inherit; font-size: 18px; overflow-wrap: anywhere; user-select: all }
-#donate small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: #8d9197 }
 #donate button { flex: none; min-width: 92px; padding: 9px 18px 10px; border-radius: 99px; font-size: 15px; font-weight: 600; background: #1b1e22; transition: background .15s } #donate button:hover { background: #2a2e34 }
 .credit { margin-top: 24px; font-size: 15px; max-width: 54em; color: #868b92 } #donate + .credit { margin-top: 64px }
 
