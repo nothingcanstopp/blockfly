@@ -1,0 +1,50 @@
+:root { --ink: #f4f1ec; --soft: #a9adb3; --deep: #040506; font: 400 18px/1.5 "Schibsted Grotesk", -apple-system, "Helvetica Neue", sans-serif; color: var(--ink); background: var(--deep); -webkit-font-smoothing: antialiased }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { overflow-x: hidden }
+button, a { color: inherit; font: inherit }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
+#room { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y }
+#room.grab { cursor: grab } #room.held { cursor: grabbing } #room.poke { cursor: pointer }
+
+header { position: fixed; z-index: 2; inset: 0 0 auto; padding: 24px 36px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; white-space: nowrap; pointer-events: none }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; pointer-events: auto }
+header p { color: var(--soft) }
+nav { display: flex; align-items: center; gap: 28px; pointer-events: auto }
+nav a, nav button { padding: 8px 0; text-decoration: none; opacity: .8 } nav a:hover, nav button:hover { opacity: 1 }
+
+main { position: relative; pointer-events: none } main button { pointer-events: auto }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance }
+.hero { height: 100svh; min-height: 560px; padding: 0 24px clamp(28px, 5.5vh, 60px); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center }
+h1 { font-size: clamp(38px, 5vw, 82px); max-width: 15em }
+#story { margin: 18px 0 26px; max-width: 33em; min-height: 3em; font-size: 19px; color: #cfd1d4; text-wrap: balance }
+.pill { background: var(--ink); color: #0b0c0e; font-weight: 600; font-size: 17px; border-radius: 99px; padding: 14px 28px 15px; transition: background .15s, opacity .3s }
+.pill:hover:enabled { background: #fff } .pill:active:enabled { transform: scale(.98) } .pill:disabled { opacity: .45; cursor: default }
+
+.step { min-height: 130svh; display: flex; align-items: center; padding: 0 clamp(24px, 7vw, 120px) }
+.step.right { justify-content: flex-end }
+.step div { max-width: 400px }
+.step h2 { font-size: clamp(34px, 3.9vw, 62px) }
+.step p { margin-top: 20px; font-size: 19px; color: #cfd1d4; text-wrap: pretty }
+.step #choice { display: flex; gap: 10px; margin: 26px 0 4px; max-width: none }
+#choice .pill { flex: 1; font-size: 19px } #choice .mine { opacity: 1 } #choice button:disabled:not(.mine) { opacity: .25 }
+.step #record { font-size: 16px; color: var(--soft); min-height: 1.5em }
+
+#how { position: relative; z-index: 3; background: var(--deep); padding: 140px clamp(24px, 7vw, 120px) 90px }
+#how h2 { font-size: clamp(34px, 4.2vw, 66px); max-width: 13em }
+dl { margin-top: 76px }
+dl div { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 24px; padding: 24px 0 28px; border-top: 1px solid #1d2024 }
+dt { font-size: 20px; font-weight: 500 } dd { font-size: 19px; max-width: 36em; color: #c3c6ca; text-wrap: pretty }
+.credit { margin-top: 24px; font-size: 15px; max-width: 54em; color: #868b92 } dl + .credit { margin-top: 56px }
+
+footer { margin-top: 90px; padding-top: 28px; border-top: 1px solid #1d2024; display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; font-size: 16px; color: var(--soft) }
+footer p a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: #555b63 } footer p a:hover { text-decoration-color: currentColor }
+footer .brand { color: var(--ink) } footer .links { display: flex; gap: 22px; margin-left: auto }
+
+@media (max-width: 860px) {
+  header { padding: 14px 20px; font-size: 14px } nav { gap: 16px } #since { display: none } .brand { font-size: 17px } .brand img { width: 40px; height: 24px }
+  #story { font-size: 17px; margin: 14px 0 20px }
+  .step { min-height: 120svh; align-items: flex-end; padding-bottom: 14svh } .step.right { justify-content: flex-start } .step p { font-size: 17px }
+  #how { padding-top: 90px } dl { margin-top: 48px } dl div { grid-template-columns: 1fr; gap: 6px } dd { font-size: 17px } footer { margin-top: 56px } footer .links { margin-left: 0; width: 100% }
+}

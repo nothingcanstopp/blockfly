@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blockfly: a fly's brain that wakes with every Bitcoin block</title>
+<meta name="description" content="The wiring of a real fruit fly's brain, running in your browser. Every time a Bitcoin block is mined, it falls toward the fly and the brain reacts.">
+<link rel="canonical" href="https://blockfly.org/">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://blockfly.org/"><meta property="og:title" content="Blockfly: a fly's brain that wakes with every Bitcoin block"><meta property="og:description" content="The wiring of a real fruit fly's brain, running in your browser. Every time a Bitcoin block is mined, it falls toward the fly and the brain reacts."><meta property="og:image" content="https://blockfly.org/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#040506">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="strands.bin.gz" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="room" aria-label="A fruit fly's brain in the dark. Light runs through its fibers when a Bitcoin block falls towards it."></canvas>
+<header><a class="brand" href="/"><img src="mark.png" alt="" width="50" height="30">Blockfly</a><nav><p id="since"></p><button id="sound" type="button" aria-pressed="false">Sound off</button><a href="#how">How it works</a></nav></header>
+
+<main>
+  <section class="hero">
+    <h1>A real fly's brain, woken by Bitcoin</h1>
+    <p id="story" aria-live="polite">Every time a block is mined, it falls toward the fly and its brain reacts.</p>
+    <button id="drop" class="pill" type="button" disabled>Waking the brain</button>
+  </section>
+  <section class="step"><div><h2>It sees the block coming</h2><p>Blue is sight. A dark shape is growing in front of the fly, and the cells that watch for that start firing.</p></div></section>
+  <section class="step right"><div><h2>The warning spreads</h2><p>Gold is the middle of the brain. Thousands of neurons pass the signal on, each one through connections traced in a real animal.</p></div></section>
+  <section class="step"><div><h2>The order goes down the neck</h2><p>Red is the body. Two giant fibers carry the message a living fly can't ignore: jump.</p></div></section>
+  <section class="step right" id="guess"><div>
+    <h2>Can you beat a fly?</h2>
+    <p id="ask">Will the next block pay miners more in fees than the last one?</p>
+    <div id="choice"><button class="pill" type="button" data-more="1">More</button><button class="pill" type="button" data-more="0">Less</button></div>
+    <p id="record"></p>
+  </div></section>
+</main>
+
+<article id="how">
+  <h2>Bitcoin wakes it. The thinking happens in your browser.</h2>
+  <dl>
+    <div><dt>What it is</dt><dd>The wiring of one male fruit fly: 165,122 neurons and 6.2 million connections between them, about 10 MB, traced from electron microscope images.</dd></div>
+    <div><dt>Where it runs</dt><dd>Here, on your computer. Bitcoin supplies the blocks, it doesn't run the brain, and the brain map isn't stored on it. Everyone uses the same equations, so the same block gives the same reaction.</dd></div>
+    <div><dt>What you're looking at</dt><dd>The strongest real connections, about 33,000 of them. Which neurons are joined comes from the data. The path each fiber takes between them is drawn by us.</dd></div>
+    <div><dt>How it guesses</dt><dd>The block's hash decides which smell receptors fire. If the fly leans right it says more, if it leans left it says less. It hasn't been trained, so treat it as a coin flip.</dd></div>
+    <div><dt>What it can't do</dt><dd>It can't talk and it can't trade.</dd></div>
+  </dl>
+  <p class="credit">Brain map: <a href="https://male-cns.janelia.org/">Male CNS Connectome v1.0</a> by FlyEM at Janelia, the University of Cambridge, the MRC Laboratory of Molecular Biology and Google Research, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified to connections of five or more synapses. Neuron model: Shiu et al., Nature 2024. Block data: <a href="https://mempool.space/">mempool.space</a>.</p>
+  <footer>
+    <a class="brand" href="/"><img src="mark.png" alt="" width="50" height="30">Blockfly</a>
+    <p>Developed by <a href="https://x.com/gillbatess" rel="me noopener" target="_blank">@gillbatess</a></p>
+    <p class="links"><a href="https://x.com/gillbatess" rel="me noopener" target="_blank">X</a><a href="https://github.com/nothingcanstopp" rel="me noopener" target="_blank">GitHub</a></p>
+  </footer>
+</article>
+<script type="module" src="main.js"></script>
+</body>
+</html>
